@@ -1,5 +1,6 @@
 package com.busyassistant.app.service
 
+import android.os.Build
 import android.telecom.Call
 import android.telecom.CallScreeningService
 import com.busyassistant.app.data.Prefs
@@ -8,7 +9,9 @@ import com.busyassistant.app.util.CallAutomation
 class BusyCallScreeningService : CallScreeningService() {
 
     override fun onScreenCall(callDetails: Call.Details) {
-        if (callDetails.callDirection != Call.Details.DIRECTION_INCOMING) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q &&
+            callDetails.callDirection != Call.Details.DIRECTION_INCOMING
+        ) {
             respondToCall(callDetails, CallResponse.Builder().build())
             return
         }
@@ -18,13 +21,15 @@ class BusyCallScreeningService : CallScreeningService() {
         val shouldScreen = CallAutomation.handleIncomingCall(this, rawPhone)
 
         val response = if (shouldScreen) {
-            CallResponse.Builder()
+            val builder = CallResponse.Builder()
                 .setDisallowCall(prefs.rejectCalls)
                 .setRejectCall(prefs.rejectCalls)
-                .setSilenceCall(!prefs.rejectCalls)
                 .setSkipCallLog(false)
                 .setSkipNotification(false)
-                .build()
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                builder.setSilenceCall(!prefs.rejectCalls)
+            }
+            builder.build()
         } else {
             CallResponse.Builder().build()
         }
