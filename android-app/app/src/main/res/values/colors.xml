@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_canvas">#0B1020</color>
+    <color name="bg_card">#141C33</color>
+    <color name="bg_card_alt">#1B2542</color>
+    <color name="stroke_subtle">#273252</color>
+    <color name="text_primary">#F8FAFC</color>
+    <color name="text_secondary">#94A3B8</color>
+    <color name="accent_blue">#38BDF8</color>
+    <color name="accent_blue_dark">#0284C7</color>
+    <color name="status_busy">#F59E0B</color>
+    <color name="status_busy_bg">#33F59E0B</color>
+    <color name="status_free">#22C55E</color>
+    <color name="status_free_bg">#3322C55E</color>
+    <color name="danger">#EF4444</color>
+    <color name="danger_bg">#33EF4444</color>
+    <color name="chip_reply_bg">#2838BDF8</color>
+    <color name="chip_call_bg">#28F59E0B</color>
+</resources>

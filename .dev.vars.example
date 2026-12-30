@@ -1,0 +1,12 @@
+# Local Cloudflare Workers dev variables (copy to .dev.vars for `npm run cf:dev`)
+OWNER_NAME=Alex
+DEFAULT_BUSY=true
+GREETING_TEXT=Hi! I'm currently busy and can't take your call. Please tell me what the issue is and I'll forward it right away.
+ADMIN_TOKEN=change-me-local-secret
+TELEGRAM_BOT_TOKEN=
+TELEGRAM_CHAT_ID=
+TELEGRAM_WEBHOOK_SECRET=
+NTFY_TOPIC=
+DISCORD_WEBHOOK_URL=
+GROQ_API_KEY=
+GEMINI_API_KEY=

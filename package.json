@@ -1,0 +1,17 @@
+{
+  "name": "busy-call-assistant",
+  "version": "1.0.0",
+  "description": "100% free Busy Mode call-screening voice assistant with Android MacroDroid SMS auto-reply, AI transcription/summary, and Telegram/ntfy/Discord forwarding.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs",
+    "test": "node tests/smoke.test.mjs",
+    "cf:dev": "npx wrangler dev",
+    "cf:deploy": "npx wrangler deploy"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

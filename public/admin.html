@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1020" />
+    <title>Owner Panel — Busy Call Assistant</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="card wide">
+        <header class="card-header">
+          <div class="status-pill" id="adminStatusPill">
+            <span class="dot"></span>
+            <span id="adminStatusText">Loading...</span>
+          </div>
+          <a href="/" class="subtle-link">Open Caller Page</a>
+        </header>
+
+        <h1 class="title" style="text-align: left">Owner Control Panel</h1>
+
+        <div id="authBox" class="copy-box hidden">
+          <label for="adminTokenInput">Admin Token</label>
+          <p class="helper-text" style="text-align: left; margin-top: 0">
+            Enter the <code>ADMIN_TOKEN</code> configured on your server.
+          </p>
+          <div style="display: flex; gap: 8px; margin-top: 8px">
+            <input type="password" id="adminTokenInput" placeholder="Enter ADMIN_TOKEN" />
+            <button type="button" class="btn btn-primary" id="saveTokenBtn">Unlock</button>
+          </div>
+        </div>
+
+        <div id="adminError" class="banner error hidden" role="alert"></div>
+
+        <div id="adminContent" class="hidden">
+          <div id="devNotice" class="banner info hidden">
+            Running locally without <code>ADMIN_TOKEN</code>. Before deploying online, set a secret
+            <code>ADMIN_TOKEN</code>.
+          </div>
+
+          <div class="toggle-card">
+            <div>
+              <h2 class="toggle-title" id="modeTitle">Busy Mode</h2>
+              <p class="toggle-meta" id="modeMeta">Not updated yet</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-lg" id="toggleBusyBtn">Toggle</button>
+          </div>
+
+          <div class="pill-row" id="integrationPills"></div>
+
+          <h2 class="section-heading">Android MacroDroid Templates</h2>
+          <div class="copy-box">
+            <span class="field-label">Free SMS Auto-Reply Text</span>
+            <code id="smsTemplate"></code>
+            <button type="button" class="btn btn-secondary btn-sm" id="copySmsBtn">
+              Copy SMS Template
+            </button>
+          </div>
+
+          <div class="copy-box">
+            <span class="field-label">MacroDroid Busy Toggle Webhook (POST)</span>
+            <code id="webhookUrl"></code>
+            <button type="button" class="btn btn-secondary btn-sm" id="copyWebhookBtn">
+              Copy Webhook URL
+            </button>
+          </div>
+
+          <div style="display: flex; align-items: center; justify-content: space-between">
+            <h2 class="section-heading">Recent Caller Messages</h2>
+            <button type="button" class="btn btn-ghost btn-sm" id="refreshBtn">Refresh</button>
+          </div>
+          <div id="messagesList" class="msg-list"></div>
+        </div>
+      </section>
+    </main>
+    <script src="/admin.js" type="module"></script>
+  </body>
+</html>

@@ -1,0 +1,24 @@
+name = "busy-call-assistant"
+main = "src/worker.js"
+compatibility_date = "2025-09-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+html_handling = "auto-trailing-slash"
+not_found_handling = "single-page-application"
+
+# Public, non-secret defaults (override in Cloudflare Dashboard or `wrangler secret put`)
+[vars]
+OWNER_NAME = "User"
+DEFAULT_BUSY = "true"
+GREETING_TEXT = "Hi! I'm currently busy and can't take your call. Please tell me what the issue is and I'll forward it right away."
+MAX_AUDIO_MB = "10"
+
+# Optional (recommended for persistent Busy Mode toggle & recent log across edge locations):
+# 1. Run: npx wrangler kv namespace create CALL_STATE
+# 2. Paste the returned id below and uncomment these lines:
+#
+# [[kv_namespaces]]
+# binding = "CALL_STATE"
+# id = "YOUR_KV_NAMESPACE_ID"
